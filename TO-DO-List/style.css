@@ -1,0 +1,154 @@
+:root {
+  --wallpaper: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80');
+  --bg-blur: 24px;
+  --glass-bg: rgba(255,255,255,0.15);
+  --glass-dark-bg: rgba(34,34,40,0.5);
+  --card-bg: rgba(255,255,255,0.35);
+  --gradient-text: linear-gradient(90deg, #f7971e 0%, #ffd200 100%);
+  --accent: #7f53ac;
+  --accent-secondary: #647dee;
+  --shadow: 0 6px 40px rgba(60,50,80,.24);
+  --text-dark: #1a183a;
+  --text-light: #f9f9fc;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg-blur);
+  position: relative;
+  transition: background 0.4s;
+}
+body.dark {
+  --glass-bg: rgba(34,34,40,0.65);
+  --card-bg: rgba(34,34,40,0.55);
+}
+#wallpaper {
+  background: var(--wallpaper);
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(var(--bg-blur)) brightness(0.7);
+  transition: background-image 1s;
+}
+.app-glass {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  margin: 44px auto 32px;
+  border-radius: 28px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(32px) contrast(1.2);
+  box-shadow: var(--shadow);
+  padding: 32px 36px;
+}
+header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+}
+.logo-animate h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 2.1em;
+  letter-spacing: -.02em;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  animation: pulseLogo 2s infinite ease-in-out;
+}
+@keyframes pulseLogo {
+  0%,100%{ opacity:1; transform: scale(1);}
+  50%{ opacity:.96; transform: scale(1.05);}
+}
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.date {font-size:.75em;color:#647dee;}
+#toggleTheme {
+  background: none; border: none; font-size: 1.4em; cursor: pointer; filter: drop-shadow(0 2px 6px #3333);
+}
+nav ul {
+  display: flex; gap:10px; list-style: none; border-bottom: 1px solid #ddd6; margin:0 0 14px 0; padding:0;
+}
+nav li {
+  padding: 7px 14px;
+  cursor: pointer;
+  border-radius: 14px 14px 0 0;
+  background: transparent;
+  transition: background .2s;
+}
+nav li.active, nav li:hover {
+  background: var(--gradient-text);
+  color: #fff; font-weight: 700;
+}
+
+.add-task-bar { display:flex; gap: 8px; margin:0 0 16px 0;}
+.add-task-bar input {
+  flex:1; padding:15px; border:none; border-radius:18px; font-size:1em; background: var(--card-bg); color:var(--text-dark);
+  box-shadow: 0 3px 12px #0001;
+}
+.add-task-bar button {
+  padding:15px 18px; border:none;
+  border-radius:16px; font-size:1.15em; cursor:pointer;
+  background: var(--gradient-text);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.tasks-board {
+  min-height: 220px; overflow: auto;
+}
+#taskList { list-style:none; padding:0; margin:0;}
+#taskList li {
+  background: var(--card-bg);
+  margin-bottom:14px;
+  padding:18px 22px;
+  border-radius:18px;
+  display:flex; flex-direction:column; gap:10px;
+  box-shadow: 0 2px 12px #0001;
+  animation: fadeInTask .5s;
+  position:relative;
+  transition: background .3s, box-shadow .3s;
+}
+@keyframes fadeInTask { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+
+.task-main { display:flex; justify-content:space-between; align-items:center;}
+.task-title {
+  font-size: 1.18em; font-weight:500;
+  cursor:pointer; transition: color .2s;
+}
+.task-title:hover {color: var(--accent);}
+.task-labels { display:flex; gap:8px;}
+.task-label {
+  font-size: .95em; padding:2px 10px; border-radius: 11px; background: var(--accent-secondary); color: #fff; opacity:.8;
+}
+.task-priority { font-weight:700; }
+.task-date { font-size:.91em; color:#648;}
+.task-status { font-size: .92em; color:#888;}
+.task-actions { display:flex; gap:5px;}
+.task-actions button {
+  padding:5px 8px; border-radius:8px; border:none; background:#fff2; cursor:pointer; color:var(--accent);
+  font-size:1em;
+  transition: background .2s;
+}
+.task-actions button:hover { background: var(--gradient-text); color: #fff;}
+footer {
+  margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: .97em;
+}
+#stats { color: #333; font-weight: 600;}
+#celebration {
+  font-size: 2em;
+  color: var(--accent-secondary);
+  animation: pop-celeb .8s alternate infinite cubic-bezier(.53,.53,.58,.99);
+  display: none;
+}
+@keyframes pop-celeb {
+  0%{transform:scale(.85);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(.95);}
+}

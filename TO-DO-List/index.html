@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspire — Advanced To-Do List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="wallpaper"></div>
+  <div class="app-glass">
+
+    <header>
+      <div class="logo-animate">
+        <h1>
+          <span class="gradient-text">Inspire</span>
+          <span class="date" id="currentDate"></span>
+        </h1>
+      </div>
+      <button id="toggleTheme" title="Toggle dark/light mode">🌙</button>
+    </header>
+
+    <nav>
+      <ul>
+        <li class="active" id="allList">All</li>
+        <li id="todayList">Today</li>
+        <li id="projectList">Projects</li>
+        <li id="habitList">Habits</li>
+        <li id="calendarView">Calendar</li>
+        <li id="dashboard">Stats</li>
+      </ul>
+    </nav>
+
+    <section class="add-task-bar">
+      <input id="taskInput" type="text" placeholder="Add task with natural language..." />
+      <button id="addTaskBtn" title="Quick Add">➕</button>
+      <button id="wallpaperBtn" title="Change Wallpaper">🖼️</button>
+    </section>
+
+    <section class="tasks-board">
+      <ul id="taskList"></ul>
+    </section>
+
+    <footer>
+      <div id="stats"></div>
+      <div id="celebration"></div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
